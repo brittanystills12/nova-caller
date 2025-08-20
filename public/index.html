@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Nova AI Caller</title>
+</head>
+<body>
+  <h1>Nova AI Outbound Caller</h1>
+  <button onclick="placeCall()">Place Outbound Call</button>
+
+  <script>
+    function placeCall() {
+      fetch('/call')
+        .then(response => response.text())
+        .then(alert)
+        .catch(console.error);
+    }
+  </script>
+</body>
+</html>
