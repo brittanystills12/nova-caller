@@ -2,9 +2,13 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const twilio = require('twilio');
 const { google } = require('googleapis');
+const path = require('path');
 
 const app = express();
 app.use(bodyParser.urlencoded({ extended: false }));
+
+// Serve static files from "public" folder
+app.use(express.static('public'));
 
 const accountSid = process.env.TWILIO_SID;
 const authToken = process.env.TWILIO_AUTH;
@@ -12,7 +16,12 @@ const client = twilio(accountSid, authToken);
 const twilioNumber = process.env.TWILIO_NUMBER;
 const testNumber = process.env.TEST_NUMBER;
 
-// Simple endpoint to place call
+// Default route → serve index.html
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public/index.html'));
+});
+
+// Endpoint to place call
 app.get('/call', async (req, res) => {
   try {
     await client.calls.create({
